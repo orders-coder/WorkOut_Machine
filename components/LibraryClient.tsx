@@ -6,6 +6,7 @@ import { practiceHitsMuscle } from "@/lib/muscle-index";
 import { customToPractice, loadCustomExercises, saveCustomExercise } from "@/lib/custom-exercises";
 import type { Equipment, Level, Practice, Sport } from "@/lib/types";
 import { EQUIPMENT_LABEL, LEVEL_LABEL, SPORT_LABEL } from "@/lib/labels";
+import { categoriesFor, exerciseCategories } from "@/data/exercise-categories";
 import { EMPTY_FILTERS, filterPractices, type WayFilter } from "@/lib/filter";
 import { Disclaimer } from "./Disclaimer";
 import { useLibrary } from "./LibraryProvider";
@@ -57,6 +58,7 @@ export function LibraryClient({
   const [sports, setSports] = useState<Sport[]>([]);
   const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [levels, setLevels] = useState<Level[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(Boolean(lockFavorites));
   const [custom, setCustom] = useState<Practice[]>([]);
   const [adding, setAdding] = useState(false);
@@ -94,6 +96,7 @@ export function LibraryClient({
         sports,
         equipment,
         levels,
+        categories,
         favoritesOnly: lockFavorites ? true : favoritesOnly,
       },
       {
@@ -110,6 +113,7 @@ export function LibraryClient({
     sports,
     equipment,
     levels,
+    categories,
     favoritesOnly,
     lockFavorites,
     state.dumpster,
@@ -400,7 +404,22 @@ export function LibraryClient({
             onClick={() => setLevels((list) => toggleIn(list, level))}
           />
         ))}
+        {exerciseCategories.map((category) => (
+          <Chip
+            key={category.id}
+            label={category.name}
+            active={categories.includes(category.id)}
+            onClick={() => setCategories((list) => toggleIn(list, category.id))}
+          />
+        ))}
       </div>
+
+      {categoriesFor(categories).map((category) => (
+        <section key={category.id} className="mt-3 rounded-2xl bg-card px-3 py-3 ring-1 ring-ink/8">
+          <h2 className="font-display text-lg leading-tight text-ink">{category.name}</h2>
+          <p className="mt-1 text-sm leading-snug text-ink/80">{category.description}</p>
+        </section>
+      ))}
 
       <div className="mt-3 flex items-center justify-between">
         <p className="text-sm text-ink/50">

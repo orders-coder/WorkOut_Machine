@@ -387,6 +387,15 @@ export const LOGGING: Record<string, Logging> = {
   "dumbbell-pullover": dumbbell("dumbbell-pullover", "total", "both"),
   "cable-crunch": dumbbell("cable-crunch", "total", "both"),
   "ab-wheel-rollout": bodyweight("ab-wheel-rollout", [6, 12], 90),
+  "knee-to-chest-stretch": {
+    profile: "hold_each_side",
+    loadBasis: "none",
+    sideMode: "each_side",
+    sets: 3,
+    holdSec: 30,
+    restSec: 30,
+    progression: { rule: "time" },
+  },
 };
 
 export function loggingFor(id: string): Logging {

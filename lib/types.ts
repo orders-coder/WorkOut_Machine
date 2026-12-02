@@ -164,6 +164,8 @@ export interface Practice {
   visual?: ResolvedPracticeMedia;
   imageAlt: string;
   tags: string[];
+  /** Category ids from data/exercise-categories.ts. */
+  categories?: string[];
   durationHint?: string;
   setup?: string;
   training?: Training;

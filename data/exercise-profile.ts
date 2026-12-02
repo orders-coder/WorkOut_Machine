@@ -69,6 +69,7 @@ export const exerciseProfiles: Record<string, ExerciseProfile> = {
   "waiters-carry": { exerciseType: "strength", position: "standing", dose: "seconds" },
   "pallof-press": { exerciseType: "strength", position: "standing", dose: "reps" },
   "bird-dog": { exerciseType: "mobility", position: "kneeling", dose: "seconds" },
+  "knee-to-chest-stretch": { exerciseType: "stretch", position: "lying", dose: "seconds" },
 };
 
 function p(
