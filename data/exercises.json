@@ -341,6 +341,13 @@
       "finish with hips extended by the glutes, not by arching the lower back",
       "keep ribs down and pelvis slightly tucked at the top"
     ],
+    "tags": [
+      "glute strength",
+      "posterior chain"
+    ],
+    "categories": [
+      "back-care-sciatica"
+    ],
     "media": "TBD",
     "why": "Feet planted, you lift the hips until the body is a line from knee to shoulder. The glutes finish the lift. The low back does not arch to get higher."
   },
@@ -823,6 +830,13 @@
       "keep the hips level; imagine a cup of water on the lower back",
       "reach long, not high; don't arch the lower back"
     ],
+    "tags": [
+      "core stability",
+      "glute med"
+    ],
+    "categories": [
+      "back-care-sciatica"
+    ],
     "media": "TBD",
     "why": "From hands and knees you reach one arm and the opposite leg, then come back without rocking. Then the other pair."
   },
@@ -1006,9 +1020,20 @@
       "glutes",
       "lower back"
     ],
-    "progression_path": [],
-    "contraindications": [],
-    "tempo_suggestion": "",
+    "progression_path": [
+      "dowel on back",
+      "light kettlebell RDL (once cleared)"
+    ],
+    "contraindications": [
+      "no loading until cleared"
+    ],
+    "tempo_suggestion": "3 s down, 1 s pause, 2 s up",
+    "tags": [
+      "hip hinge mechanics"
+    ],
+    "categories": [
+      "back-care-sciatica"
+    ],
     "media": "/exercises/bodyweight-good-morning/still.png",
     "default_rest_seconds": 0,
     "posture_alignment_tags": [
@@ -1300,6 +1325,9 @@
     ],
     "difficulty": "beginner",
     "id": "hamstring-stretch-flexed",
+    "categories": [
+      "back-care-sciatica"
+    ],
     "name": "Hamstring Stretch Flexed",
     "primary_muscles": [
       "hamstrings"
@@ -1654,6 +1682,9 @@
   },
   {
     "id": "side-lying-hip-abduction",
+    "categories": [
+      "back-care-sciatica"
+    ],
     "name": "Side-Lying Hip Abduction",
     "primary_muscles": [
       "gluteus medius"
@@ -1738,6 +1769,9 @@
   },
   {
     "id": "clamshell",
+    "categories": [
+      "back-care-sciatica"
+    ],
     "name": "Banded Clamshell",
     "primary_muscles": [
       "gluteus medius"
@@ -1864,6 +1898,9 @@
   },
   {
     "id": "posterior-pelvic-tilt",
+    "categories": [
+      "back-care-sciatica"
+    ],
     "name": "Supine Posterior Pelvic Tilt",
     "primary_muscles": [
       "rectus abdominis",
@@ -1906,6 +1943,9 @@
   },
   {
     "id": "heel-slide-tva",
+    "categories": [
+      "back-care-sciatica"
+    ],
     "name": "Heel Slide with TVA Brace",
     "primary_muscles": [
       "transversus abdominis"
@@ -2031,6 +2071,9 @@
   },
   {
     "id": "prone-press-up",
+    "categories": [
+      "back-care-sciatica"
+    ],
     "name": "Prone Press-Up (McKenzie)",
     "primary_muscles": [
       "spinal extensors"
@@ -3089,5 +3132,57 @@
       "overlap flag: related: hollow-body-hold"
     ],
     "media": "TBD"
+  },
+  {
+    "id": "knee-to-chest-stretch",
+    "name": "Knee-to-Chest Stretch (Supine)",
+    "primary_muscles": [
+      "lumbar erectors",
+      "glute max"
+    ],
+    "secondary_muscles": [
+      "hip flexors",
+      "hamstrings"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": [
+      "bodyweight"
+    ],
+    "environment": [
+      "floor"
+    ],
+    "difficulty": "beginner",
+    "force_type": "static",
+    "laterality": "unilateral",
+    "default_rep_range": "3 holds per side, 20–30 s",
+    "default_rest_seconds": 15,
+    "posture_alignment_tags": [
+      "hip mobility",
+      "spinal alignment"
+    ],
+    "corrective_or_performance": "corrective",
+    "progression_path": [
+      "single knee",
+      "both knees together"
+    ],
+    "dominant_contraction": "isometric",
+    "tempo_suggestion": "slow in, hold, slow out",
+    "contraindications": [
+      "acute disc herniation flare with leg pain"
+    ],
+    "notes": [
+      "Gentle, no bouncing."
+    ],
+    "tags": [
+      "mobility",
+      "hip flexor",
+      "lumbar"
+    ],
+    "categories": [
+      "back-care-sciatica"
+    ],
+    "media": "TBD",
+    "guide": "hold",
+    "duration_seconds": 30
   }
 ]

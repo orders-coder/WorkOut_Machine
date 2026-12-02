@@ -116,3 +116,4 @@ seated-calf-raise,dumbbell_reps,"weight,reps",kg|lb total,bilateral,"3x8-12, res
 dumbbell-pullover,dumbbell_reps,"weight,reps",kg|lb total,bilateral,"3x8-12, rest 75s"
 cable-crunch,dumbbell_reps,"weight,reps",kg|lb total,bilateral,"3x8-12, rest 75s"
 ab-wheel-rollout,bodyweight_reps,reps,bodyweight,bilateral,"3x6-12, rest 90s"
+knee-to-chest-stretch,hold_seconds_per_side,"side,seconds",none,per-side,"3x20-30s each side, rest 15s"

@@ -411,6 +411,12 @@ export const muscleTargets: Record<string, MuscleTargeting> = {
   "dumbbell-pullover": { primary: ["lats", "chest"], secondary: ["triceps"], tertiary: [], notes: "" },
   "cable-crunch": { primary: ["abs"], secondary: ["obliques"], tertiary: [], notes: "" },
   "ab-wheel-rollout": { primary: ["abs"], secondary: ["lats", "obliques"], tertiary: [], notes: "" },
+  "knee-to-chest-stretch": {
+    primary: ["lower-back", "glutes"],
+    secondary: ["hip-flexors", "hamstrings"],
+    tertiary: [],
+    notes: "Gentle, no bouncing.",
+  },
 };
 
 export function targetingFor(practiceId: string): MuscleTargeting {

@@ -35,6 +35,10 @@ export interface ExerciseRecord {
   contraindications: string[];
   notes: string[];
   media: string;
+  /** Free-form tags kept verbatim from a source list. */
+  tags?: string[];
+  /** Category ids. See data/exercise-categories.ts. */
+  categories?: string[];
   id?: string;
   setup?: string;
   common_mistake?: string;
@@ -142,6 +146,11 @@ function equipmentOf(record: ExerciseRecord): Equipment[] {
   return [...items];
 }
 
+function union(left: string[] | undefined, right: string[] | undefined): string[] | undefined {
+  const unique = [...new Set([...(left ?? []), ...(right ?? [])])];
+  return unique.length > 0 ? unique : undefined;
+}
+
 function guideOf(value: string | undefined): Practice["guide"] {
   if (value === "hold" || value === "reps" || value === "pnf" || value === "breath") {
     return value;
@@ -161,6 +170,7 @@ export function practiceFromRecord(record: ExerciseRecord, existing?: Practice):
   const id = exerciseId(record);
   const training = trainingOf(record);
   const guided = recordGuide(record);
+  const categories = union(existing?.categories, record.categories);
   if (existing) {
     const cues = existing.cues.join(" ").length >= record.notes.join(" ").length ? existing.cues : record.notes;
     const why = (record.why ?? "").length > existing.why.length ? record.why ?? existing.why : existing.why;
@@ -174,6 +184,8 @@ export function practiceFromRecord(record: ExerciseRecord, existing?: Practice):
       why,
       setup: record.setup || existing.setup,
       mistakes: existing.mistakes.length >= (record.common_mistake ? 1 : 0) ? existing.mistakes : record.common_mistake ? [record.common_mistake] : existing.mistakes,
+      tags: union(existing.tags, record.tags) ?? existing.tags,
+      ...(categories ? { categories } : {}),
       training,
       ...guided,
     };
@@ -191,7 +203,11 @@ export function practiceFromRecord(record: ExerciseRecord, existing?: Practice):
     mistakes: record.common_mistake ? [record.common_mistake] : [],
     image: `/practices/${id}.svg`,
     imageAlt: record.name,
-    tags: [record.movement_pattern, record.corrective_or_performance],
+    tags: union([record.movement_pattern, record.corrective_or_performance], record.tags) ?? [
+      record.movement_pattern,
+      record.corrective_or_performance,
+    ],
+    ...(categories ? { categories } : {}),
     training,
     setup: record.setup ?? "",
     ...guided,

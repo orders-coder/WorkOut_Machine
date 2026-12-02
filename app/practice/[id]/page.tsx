@@ -12,6 +12,7 @@ import { PastSets } from "@/components/LiveWorkout";
 import { PracticeMedia } from "@/components/PracticeMedia";
 import { WayMarks } from "@/components/WayMarks";
 import { resolveExerciseId } from "@/lib/legacy-ids";
+import { categoriesFor } from "@/data/exercise-categories";
 import { getPracticeById, getRelatedPractices, practices } from "@/data/practices";
 import {
   CONTRACTION_LABEL,
@@ -73,6 +74,13 @@ export default async function PracticePage({ params }: Props) {
           <WayMarks practice={practice} />
         </div>
         <h1 className="mt-1.5 font-display text-4xl leading-none tracking-tight text-ink">{practice.name}</h1>
+        {categoriesFor(practice.categories).map((category) => (
+          <section key={category.id} className="mt-3 rounded-2xl bg-card px-3 py-3 ring-1 ring-ink/8">
+            <h2 className="text-[0.65rem] tracking-[0.14em] uppercase text-ink/45">Category</h2>
+            <p className="mt-1 font-display text-lg leading-tight">{category.name}</p>
+            <p className="mt-1 text-sm leading-snug text-ink/80">{category.description}</p>
+          </section>
+        ))}
         <a
           href={`https://www.youtube.com/results?search_query=${encodeURIComponent(practice.name)}`}
           target="_blank"

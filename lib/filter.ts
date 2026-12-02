@@ -1,3 +1,4 @@
+import { categoryById } from "@/data/exercise-categories";
 import { targetingFor } from "@/data/muscle-targets";
 import type { Equipment, Level, Practice, Sport, Way } from "./types";
 import { WAY_LABEL } from "./labels";
@@ -12,6 +13,7 @@ export interface LibraryFilters {
   sports: Sport[];
   equipment: Equipment[];
   levels: Level[];
+  categories: string[];
   favoritesOnly: boolean;
 }
 
@@ -21,6 +23,7 @@ export const EMPTY_FILTERS: LibraryFilters = {
   sports: [],
   equipment: [],
   levels: [],
+  categories: [],
   favoritesOnly: false,
 };
 
@@ -41,6 +44,10 @@ function haystack(practice: Practice, extraTags: string[]): string {
     ...(practice.training?.contraindications ?? []),
     practice.training?.movementPattern,
     ...practice.tags,
+    ...(practice.categories ?? []).flatMap((id) => {
+      const category = categoryById(id);
+      return category ? [category.id, category.name, category.description] : [id];
+    }),
     ...extraTags,
     ...waysOf(practice).map((way) => WAY_LABEL[way]),
     ...muscleWords,
@@ -85,6 +92,12 @@ export function filterPractices(
     }
     if (filters.levels.length > 0 && !filters.levels.includes(practice.level)) {
       return false;
+    }
+    if (filters.categories.length > 0) {
+      const categories = practice.categories ?? [];
+      if (!filters.categories.some((id) => categories.includes(id))) {
+        return false;
+      }
     }
     if (q && !haystack(practice, options.customTags[practice.id] ?? []).includes(q)) {
       return false;

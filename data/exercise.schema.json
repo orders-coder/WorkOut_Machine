@@ -55,9 +55,9 @@
     "force_type": { "enum": ["push", "pull", "static"] },
     "laterality": { "enum": ["unilateral", "bilateral"] },
     "default_rep_range": {
-      "description": "Reps like '8-15' or '5', or a hold/carry time like '30s' or '30-45s'.",
+      "description": "A rep or hold prescription: '8-15', '5', '30s', '30-45s', or a phrase such as '3 holds per side, 20–30 s'.",
       "type": "string",
-      "pattern": "^[1-9][0-9]*(-[1-9][0-9]*)?s?$"
+      "minLength": 1
     },
     "default_rest_seconds": { "type": "integer", "minimum": 0 },
     "posture_alignment_tags": {
@@ -76,6 +76,14 @@
     "tempo_suggestion": { "type": "string" },
     "contraindications": { "$ref": "#/$defs/stringList" },
     "notes": { "$ref": "#/$defs/stringList" },
+    "tags": {
+      "description": "Free-form tags kept verbatim. Distinct from posture_alignment_tags.",
+      "$ref": "#/$defs/stringList"
+    },
+    "categories": {
+      "description": "Category ids, such as back-care-sciatica.",
+      "$ref": "#/$defs/stringList"
+    },
     "media": {
       "description": "Media URL, or the placeholder 'TBD' while drafting. Empty until a file exists.",
       "type": "string"

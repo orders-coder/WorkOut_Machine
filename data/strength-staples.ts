@@ -299,6 +299,7 @@ export const strengthStaples: Practice[] = [  {
     image: img("side-plank"),
     imageAlt: "Figure in a side plank",
     tags: ["core", "obliques", "posture"],
+    categories: ["back-care-sciatica"],
     durationHint: "15–30 seconds a side",
   },
   {
