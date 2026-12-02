@@ -177,6 +177,7 @@ export const strengthPractices: Practice[] = [
     image: img("glute-bridge"),
     imageAlt: "Supine figure with hips lifted in a bridge",
     tags: ["glutes", "hinge", "floor"],
+    categories: ["back-care-sciatica"],
   },
   {
     id: "goblet-squat",
@@ -250,6 +251,7 @@ export const strengthPractices: Practice[] = [
     image: img("bird-dog"),
     imageAlt: "Hands-and-knees figure reaching opposite arm and leg",
     tags: ["core", "stability", "floor"],
+    categories: ["back-care-sciatica"],
   },
   {
     id: "farmer-carry",
