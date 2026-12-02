@@ -864,6 +864,14 @@
       "poster": "/exercises/waiters-carry/still.png",
       "character": "man",
       "source": "v3"
+    },
+    "knee-to-chest-stretch": {
+      "type": "animated",
+      "src": "/exercises/knee-to-chest-stretch/demo.gif",
+      "annotated": "/exercises/knee-to-chest-stretch/demo-annotated.gif",
+      "poster": "/exercises/knee-to-chest-stretch/poster.png",
+      "character": "woman",
+      "source": "woman_knee_to_chest"
     }
   }
 }
